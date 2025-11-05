@@ -1,0 +1,30 @@
+<!-- public/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>My Recipe Book</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .recipe { border: 1px solid #ddd; padding: .7rem; margin-bottom: .7rem; border-radius: 6px; }
+    .controls { margin-bottom: 1rem; }
+    .small { font-size: .9rem; color: #666; }
+    button { padding: .4rem .7rem; }
+  </style>
+</head>
+<body>
+  <h1>Recipe Book</h1>
+
+  <div class="controls">
+    <input id="search" placeholder="Search recipes by title" />
+    <button id="btnSearch">Search</button>
+    <a href="/add.html"><button>Add new recipe</button></a>
+    <button id="btnLogin">Login</button>
+  </div>
+
+  <div id="list"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

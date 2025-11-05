@@ -1,0 +1,69 @@
+<!-- public/add.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Add Recipe</title>
+</head>
+<body>
+  <h1>Add Recipe</h1>
+  <form id="form">
+    <input name="title" placeholder="Title" required/><br/><br/>
+    <textarea name="instructions" placeholder="Instructions" required></textarea><br/><br/>
+    <input name="cook_time_minutes" type="number" placeholder="Cook time (minutes)"/><br/>
+    <input name="servings" type="number" placeholder="Servings"/><br/><br/>
+
+    <h3>Ingredients</h3>
+    <input id="ingName" placeholder="Ingredient name" />
+    <input id="ingAmount" placeholder="Amount e.g. '1 cup'" />
+    <button id="addIng" type="button">Add ingredient</button>
+    <ul id="ings"></ul>
+
+    <button type="submit">Save</button>
+  </form>
+
+  <script>
+    // minimal auth token handling
+    const token = localStorage.getItem('token');
+
+    const ingredients = [];
+    document.getElementById('addIng').addEventListener('click', () => {
+      const n = document.getElementById('ingName').value.trim();
+      const a = document.getElementById('ingAmount').value.trim();
+      if (!n) return;
+      ingredients.push({ name: n, amount: a });
+      const li = document.createElement('li');
+      li.textContent = `${n} — ${a}`;
+      document.getElementById('ings').appendChild(li);
+      document.getElementById('ingName').value = '';
+      document.getElementById('ingAmount').value = '';
+    });
+
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        title: e.target.title.value,
+        instructions: e.target.instructions.value,
+        cook_time_minutes: e.target.cook_time_minutes.value || null,
+        servings: e.target.servings.value || null,
+        ingredients
+      };
+      const res = await fetch('/api/recipes', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + (localStorage.getItem('token') || '')
+        },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        alert('Saved');
+        window.location = '/';
+      } else {
+        const err = await res.json();
+        alert('Error: ' + (err.error || JSON.stringify(err)));
+      }
+    });
+  </script>
+</body>
+</html>
